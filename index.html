@@ -173,6 +173,7 @@
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             cursor: pointer;
             border: 3px solid transparent;
+            position: relative;
         }
         
         .mode-card:hover {
@@ -208,14 +209,16 @@
             color: #666;
             font-size: 0.95rem;
             line-height: 1.4;
+            margin-bottom: 15px;
         }
         
-        /* Difficulty Selection */
+        /* Difficulty Selection - Now inside AI card */
         .difficulty-selection {
-            padding: 20px;
-            background: rgba(245, 245, 255, 0.8);
-            border-radius: 15px;
-            margin-top: 25px;
+            padding: 15px;
+            background: rgba(108, 92, 231, 0.08);
+            border-radius: 12px;
+            margin-top: 15px;
+            text-align: left;
             display: none;
         }
         
@@ -230,9 +233,9 @@
         }
         
         .difficulty-title {
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             font-weight: 600;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             color: var(--dark-color);
         }
         
@@ -244,15 +247,16 @@
         }
         
         .difficulty-btn {
-            padding: 10px 20px;
+            padding: 8px 15px;
             border: 2px solid var(--primary-color);
             background: white;
             color: var(--primary-color);
             border-radius: 50px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             transition: all 0.3s;
-            min-width: 100px;
+            min-width: 90px;
+            cursor: pointer;
         }
         
         .difficulty-btn:hover {
@@ -331,6 +335,7 @@
         
         .player-name-input:disabled {
             background-color: #f5f5f5;
+            color: #666;
             cursor: not-allowed;
         }
         
@@ -353,6 +358,7 @@
             color: #999;
             font-size: 1.5rem;
             overflow: hidden;
+            flex-shrink: 0;
         }
         
         .player-image-preview img {
@@ -363,10 +369,13 @@
         
         .player-image-upload {
             flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
         
         .image-upload-btn {
-            padding: 10px 20px;
+            padding: 10px 16px;
             background: var(--primary-color);
             color: white;
             border: none;
@@ -374,7 +383,17 @@
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            width: 100%;
+            max-width: 200px;
+        }
+        
+        .image-upload-btn i {
+            font-size: 1rem;
         }
         
         .image-upload-btn:hover:not(:disabled) {
@@ -395,7 +414,17 @@
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
-            margin-left: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            width: 100%;
+            max-width: 200px;
+        }
+        
+        .image-remove-btn i {
+            font-size: 1rem;
         }
         
         .image-remove-btn:hover:not(:disabled) {
@@ -412,6 +441,11 @@
             color: #888;
             margin-top: 8px;
             font-style: italic;
+        }
+        
+        /* Hidden file inputs */
+        .hidden-file-input {
+            display: none !important;
         }
         
         /* Game Board */
@@ -765,6 +799,11 @@
             color: var(--primary-color);
         }
         
+        .loser-icon {
+            font-size: 4rem;
+            color: var(--danger-color);
+        }
+        
         .alert-title {
             font-size: 2rem;
             font-weight: 800;
@@ -866,6 +905,82 @@
             opacity: 0.6;
             cursor: not-allowed;
         }
+        
+        /* Mobile-specific styles */
+        @media (max-width: 576px) {
+            .player-image-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .player-image-preview {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .player-image-upload {
+                width: 100%;
+            }
+            
+            .image-upload-btn,
+            .image-remove-btn {
+                width: 100%;
+                max-width: 100%;
+            }
+            
+            .mode-card {
+                padding: 20px 15px;
+            }
+            
+            .mode-name {
+                font-size: 1.3rem;
+            }
+            
+            .mode-description {
+                font-size: 0.9rem;
+            }
+            
+            .cell {
+                min-height: 70px;
+                font-size: 2.2rem;
+            }
+            
+            .control-btn {
+                min-width: 120px;
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Button container for mobile */
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+        
+        @media (min-width: 400px) {
+            .button-container {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+        }
+        
+        /* Fix for start button on mobile */
+        .start-btn-container {
+            margin-top: 30px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* Mode selection fix */
+        .mode-selection {
+            overflow-y: auto;
+            max-height: calc(100vh - 100px);
+        }
     </style>
 </head>
 <body>
@@ -908,6 +1023,16 @@
                     </div>
                     <h3 class="mode-name">Play with AI</h3>
                     <p class="mode-description">Challenge our intelligent AI with adjustable difficulty levels.</p>
+                    
+                    <!-- Difficulty Selection INSIDE the AI card -->
+                    <div class="difficulty-selection active" id="difficultySelection">
+                        <h3 class="difficulty-title">Select AI Difficulty</h3>
+                        <div class="difficulty-options">
+                            <button class="difficulty-btn active" id="easyBtn">Easy</button>
+                            <button class="difficulty-btn" id="mediumBtn">Medium</button>
+                            <button class="difficulty-btn" id="hardBtn">Hard</button>
+                        </div>
+                    </div>
                 </div>
                 <div class="mode-card friend" id="friendModeCard">
                     <div class="mode-icon">
@@ -915,16 +1040,6 @@
                     </div>
                     <h3 class="mode-name">Play with Friend</h3>
                     <p class="mode-description">Play locally with a friend on the same device.</p>
-                </div>
-            </div>
-            
-            <!-- Difficulty Selection (only shown for AI mode) -->
-            <div class="difficulty-selection" id="difficultySelection">
-                <h3 class="difficulty-title">Select AI Difficulty</h3>
-                <div class="difficulty-options">
-                    <button class="difficulty-btn active" id="easyBtn">Easy</button>
-                    <button class="difficulty-btn" id="mediumBtn">Medium</button>
-                    <button class="difficulty-btn" id="hardBtn">Hard</button>
                 </div>
             </div>
             
@@ -943,13 +1058,16 @@
                                 <i class="fas fa-user"></i>
                             </div>
                             <div class="player-image-upload">
-                                <input type="file" id="playerXImageUpload" accept="image/*" style="display: none;">
-                                <button type="button" class="image-upload-btn" id="playerXUploadBtn">
-                                    <i class="fas fa-upload"></i> Upload Photo (Optional)
-                                </button>
-                                <button type="button" class="image-remove-btn" id="playerXRemoveBtn">
-                                    <i class="fas fa-times"></i> Remove
-                                </button>
+                                <!-- Hidden file input for Player X -->
+                                <input type="file" id="playerXImageUpload" class="hidden-file-input" accept="image/*">
+                                <div class="button-container">
+                                    <button type="button" class="image-upload-btn" id="playerXUploadBtn">
+                                        <i class="fas fa-upload"></i> Upload Photo
+                                    </button>
+                                    <button type="button" class="image-remove-btn" id="playerXRemoveBtn">
+                                        <i class="fas fa-times"></i> Remove
+                                    </button>
+                                </div>
                                 <div class="image-upload-note">Optional: Add a photo for Player X</div>
                             </div>
                         </div>
@@ -966,13 +1084,16 @@
                                 <i class="fas fa-robot"></i>
                             </div>
                             <div class="player-image-upload">
-                                <input type="file" id="playerOImageUpload" accept="image/*" style="display: none;">
-                                <button type="button" class="image-upload-btn" id="playerOUploadBtn">
-                                    <i class="fas fa-upload"></i> Upload Photo (Optional)
-                                </button>
-                                <button type="button" class="image-remove-btn" id="playerORemoveBtn">
-                                    <i class="fas fa-times"></i> Remove
-                                </button>
+                                <!-- Hidden file input for Player O -->
+                                <input type="file" id="playerOImageUpload" class="hidden-file-input" accept="image/*">
+                                <div class="button-container">
+                                    <button type="button" class="image-upload-btn" id="playerOUploadBtn">
+                                        <i class="fas fa-upload"></i> Upload Photo
+                                    </button>
+                                    <button type="button" class="image-remove-btn" id="playerORemoveBtn">
+                                        <i class="fas fa-times"></i> Remove
+                                    </button>
+                                </div>
                                 <div class="image-upload-note" id="playerONote">Optional: Add a photo for Player O</div>
                             </div>
                         </div>
@@ -1086,6 +1207,7 @@
             let gameActive = true;
             let gameMode = 'ai'; // 'ai' or 'friend'
             let difficulty = 'easy'; // 'easy', 'medium', 'hard'
+            let isPlayerX = true; // Track if current user is Player X
             
             // Player information
             let players = {
@@ -1240,7 +1362,7 @@
                 startGameBtn.addEventListener('click', showModeSelection);
                 startPlayingBtn.addEventListener('click', validateAndStartGame);
                 
-                // Back buttons - FIXED: Change Setup button goes to mode selection
+                // Back buttons
                 backToModeBtn.addEventListener('click', showModeSelection);
                 changeSetupBtn.addEventListener('click', showModeSelection);
                 
@@ -1261,7 +1383,7 @@
                 
                 closeAlertBtn.addEventListener('click', hideAlert);
                 
-                // Player image upload
+                // Player image upload - FIXED: File inputs are now properly connected
                 playerXUploadBtn.addEventListener('click', () => {
                     playerXImageUpload.click();
                 });
@@ -1305,7 +1427,7 @@
                 });
             }
             
-            // Handle image upload
+            // Handle image upload - FIXED: Now works properly
             function handleImageUpload(event, player) {
                 const file = event.target.files[0];
                 if (!file) return;
@@ -1377,7 +1499,7 @@
                 }
             }
             
-            // Validate and start game - FIXED: Only validate Player X for AI mode
+            // Validate and start game
             function validateAndStartGame() {
                 const playerXName = playerXNameInput.value.trim();
                 const playerOName = playerONameInput.value.trim();
@@ -1411,6 +1533,9 @@
                     } else {
                         players.o.name = playerOName;
                     }
+                    
+                    // Track that current user is Player X
+                    isPlayerX = true;
                     
                     // Save to localStorage
                     savePlayersToLocalStorage();
@@ -1568,7 +1693,7 @@
                 return 'continue';
             }
             
-            // Handle win
+            // Handle win - UPDATED: Show win/lose messages based on perspective
             function handleWin() {
                 gameActive = false;
                 
@@ -1584,26 +1709,51 @@
                 // Highlight winning cells
                 highlightWinningCells();
                 
-                // Show winning message with player names
+                // Determine win/lose message based on perspective
+                let title, message, subtitle;
                 const winnerName = currentPlayer === 'X' ? players.x.name : players.o.name;
                 const winnerImage = currentPlayer === 'X' ? players.x.image : players.o.image;
                 
-                // Update winner image in modal
-                updateWinnerImage(winnerImage, currentPlayer);
+                if (gameMode === 'ai') {
+                    // AI mode: Show win/lose message from Player X's perspective
+                    if (currentPlayer === 'X') {
+                        // Player X (you) wins
+                        title = '🏆 Congratulations! 🏆';
+                        message = `You win! ${winnerName} defeats the AI!`;
+                        subtitle = 'You are the Tic Tac Toe champion!';
+                    } else {
+                        // AI wins
+                        title = '😔 Game Over! 😔';
+                        message = `You lost! ${winnerName} wins the game!`;
+                        subtitle = 'Better luck next time!';
+                    }
+                } else {
+                    // Friend mode: Neutral messages
+                    if (currentPlayer === 'X') {
+                        // Player X wins
+                        title = '🏆 Congratulations! 🏆';
+                        message = `${winnerName} wins the game!`;
+                        subtitle = `${winnerName} is the Tic Tac Toe champion!`;
+                    } else {
+                        // Player O wins
+                        title = '🏆 Congratulations! 🏆';
+                        message = `${winnerName} wins the game!`;
+                        subtitle = `${winnerName} defeats ${players.x.name}!`;
+                    }
+                }
                 
-                showAlert(
-                    '🏆 Congratulations! 🏆',
-                    `${winnerName} wins the game!`,
-                    `${winnerName} is the champion!`
-                );
+                // Update winner image in modal
+                updateWinnerImage(winnerImage, currentPlayer, currentPlayer === 'X' ? 'win' : 'lose');
+                
+                showAlert(title, message, subtitle);
                 
                 // Update stats display and save to localStorage
                 updateStatsDisplay();
                 saveStatsToLocalStorage();
             }
             
-            // Update winner image in modal
-            function updateWinnerImage(image, player) {
+            // Update winner image in modal - UPDATED: Added win/lose icon
+            function updateWinnerImage(image, player, result = 'win') {
                 winnerImageContainer.innerHTML = '';
                 
                 if (image) {
@@ -1613,9 +1763,14 @@
                     img.alt = `Winner ${player}`;
                     winnerImageContainer.appendChild(img);
                 } else {
-                    // Show default icon
+                    // Show default icon based on win/lose
                     const icon = document.createElement('i');
-                    icon.className = player === 'X' ? 'fas fa-trophy winner-icon' : (gameMode === 'ai' ? 'fas fa-robot winner-icon' : 'fas fa-trophy winner-icon');
+                    if (result === 'win') {
+                        icon.className = player === 'X' ? 'fas fa-trophy winner-icon' : (gameMode === 'ai' ? 'fas fa-robot winner-icon' : 'fas fa-trophy winner-icon');
+                    } else {
+                        // Lose icon for AI mode when player loses
+                        icon.className = 'fas fa-robot loser-icon';
+                    }
                     winnerImageContainer.appendChild(icon);
                 }
             }
@@ -1627,14 +1782,23 @@
                 // Update statistics
                 stats.draws++;
                 
-                // Show trophy icon for draw
+                // Show handshake icon for draw
                 winnerImageContainer.innerHTML = '<i class="fas fa-handshake winner-icon"></i>';
                 
                 // Show draw message
+                let message, subtitle;
+                if (gameMode === 'ai') {
+                    message = "It's a draw!";
+                    subtitle = 'You and the AI are equally matched!';
+                } else {
+                    message = "It's a draw!";
+                    subtitle = `${players.x.name} and ${players.o.name} are equally matched!`;
+                }
+                
                 showAlert(
                     '🤝 Game Tied! 🤝',
-                    "It's a draw!",
-                    `${players.x.name} and ${players.o.name} are equally matched!`
+                    message,
+                    subtitle
                 );
                 
                 // Update stats display and save to localStorage
@@ -1732,7 +1896,7 @@
                 }
             }
             
-            // Select game mode - FIXED: Adjust player setup based on mode
+            // Select game mode
             function selectMode(mode) {
                 gameMode = mode;
                 
@@ -1822,7 +1986,7 @@
                 playerSetupSection.classList.remove('active');
             }
             
-            // Show mode selection - FIXED: Reset to mode selection screen
+            // Show mode selection
             function showModeSelection() {
                 welcomeScreen.classList.add('hidden');
                 gameHeader.classList.add('active');
@@ -1832,6 +1996,9 @@
                 
                 // Hide any active alerts
                 hideAlert();
+                
+                // Scroll to top of mode selection
+                modeSelection.scrollTop = 0;
             }
             
             // Start the game (show game board)
